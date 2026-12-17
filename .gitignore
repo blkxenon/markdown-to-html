@@ -7,6 +7,9 @@
 # Die Hauptdatei index.html wird zugelassen.
 !index.html
 
+# Die README.md wird zugelassen.
+!README.md
+
 # Die Lizenzdatei wird zugelassen.
 !LICENSE
 
