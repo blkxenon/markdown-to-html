@@ -3,9 +3,10 @@
     Markdown to HTML (Darstellung im GitHub-Stil)
     Autor   : Daniel H.
     GitHub  : https://github.com/blkxenon
-    Version : 0.0.7
+    Version : 0.0.8
 
     Changelog
+    17.12.2026 | 0.0.8 | Integritätsprüfung (SRI) für alle CDN-Dateien, Sprachwahl mit Object.hasOwn geprüft
     17.12.2026 | 0.0.7 | Banner heißt jetzt Banner.jpeg, Header niedriger, Anrede in den Texten ohne Du/Sie, neuer Einleitungsbereich mit Titel und Merkmalen
     17.12.2026 | 0.0.6 | Banner im Header, Sprachumschalter DE/EN, Datenschutz-Hinweis, neues Layout "Gut zu wissen", getönter Hintergrund
 -->
@@ -13,12 +14,12 @@
 <head>
 <meta charset="utf-8">
 <!-- Sicherheitsrichtlinie: Der sha256-Wert muss nach jeder Änderung am Skript neu berechnet werden -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dos.min.js 'sha256-Ox3Pu0VJVyHMgjNGR5xx0QEc5+q+PVPRKd6QNik2gqk='; style-src 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src https://cdnjs.cloudflare.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dos.min.js 'sha256-YDkfVgfjDftoz2yCxa6wQgcPwTcQIh8FA25GewsO9TQ='; style-src 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src https://cdnjs.cloudflare.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Markdown to HTML</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.5.1/github-markdown-light.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.5.1/github-markdown-light.min.css" integrity="sha384-6m5l3OirEPBJwQnP92C6vJDl4iWEkZguzrbksDH3xivPSy/YH52aIdaxpQpFMllj" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM+G04821K1qZao/4QLJbet1pP4tcF+fdXq/9CdqAbWRl/L" crossorigin="anonymous">
 <style id="pageStyle">
 body { margin: 0; background: #fff; font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
 .markdown-body { max-width: 980px; margin: 0 auto; padding: 32px; box-sizing: border-box; }
@@ -205,11 +206,11 @@ body.dragging #dropZone, body.dragging .toolbar { border-color: #0969da; backgro
     © <span id="year">2026</span> Daniel H. · <a href="https://github.com/blkxenon" target="_blank" rel="noopener">github.com/blkxenon</a>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dos.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js" integrity="sha384-0wW2WsM7JTc/TTsxe+kNSzU+dvZH64ADzDeTAofsegjyZ0zHFqR13c2PNlRYidAV" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js" integrity="sha384-LWJZQx0dgGhEK7snfNYrQs5K+QKD1sOmE02sOQCz4br9UmqSJDvPLoUVFaUyFnjq" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dos.min.js" integrity="sha384-6+/BHm9a7L7KFZE/myAKBddEjwfPovVtBzDrEu/6VqocfSqvRMyM+Lf3k9n89yGH" crossorigin="anonymous"></script>
 <script>
 const openButton  = document.getElementById('openButton');   // Button: Datei auswählen
 const saveButton  = document.getElementById('saveButton');   // Button: HTML speichern
@@ -466,7 +467,7 @@ document.getElementById('year').textContent =
 // Startsprache: gespeicherte Wahl, sonst Browsersprache
 let savedLang = null;   // Zuvor gewählte Sprache
 try { savedLang = localStorage.getItem('lang'); } catch { /* kein Zugriff, egal */ }
-applyLang(savedLang in texts ? savedLang : (navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en');
+applyLang(Object.hasOwn(texts, savedLang) ? savedLang : (navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en');
 document.querySelectorAll('.langSwitch button').forEach(button => {   // button: Sprachknopf
     button.addEventListener('click', () => applyLang(button.dataset.lang));
 });
