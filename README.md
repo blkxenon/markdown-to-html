@@ -1,6 +1,6 @@
 # Markdown to HTML
 
-![Version](https://img.shields.io/badge/Version-0.1.1-0078D4?labelColor=334155) ![Browser](https://img.shields.io/badge/Läuft_im-Browser-0078D4?labelColor=334155) ![Autor](https://img.shields.io/badge/Autor-Daniel._H-0891B2?labelColor=334155) [![GitHub](https://img.shields.io/badge/GitHub-blkxenon-0891B2?logo=github&logoColor=white&labelColor=334155)](https://github.com/blkxenon)
+![Version](https://img.shields.io/badge/Version-0.1.2-0078D4?labelColor=334155) ![Browser](https://img.shields.io/badge/Läuft_im-Browser-0078D4?labelColor=334155) ![Autor](https://img.shields.io/badge/Autor-Daniel._H-0891B2?labelColor=334155) [![GitHub](https://img.shields.io/badge/GitHub-blkxenon-0891B2?logo=github&logoColor=white&labelColor=334155)](https://github.com/blkxenon)
 
 **Online nutzen: [blkxenon.github.io/markdown-to-html](https://blkxenon.github.io/markdown-to-html/)**
 
