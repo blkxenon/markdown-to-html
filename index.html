@@ -3,16 +3,17 @@
     Markdown to HTML (Darstellung im GitHub-Stil)
     Autor   : Daniel H.
     GitHub  : https://github.com/blkxenon
-    Version : 0.0.6
+    Version : 0.0.7
 
     Changelog
+    17.12.2026 | 0.0.7 | Header niedriger, Anrede in den Texten ohne Du/Sie, neuer Einleitungsbereich mit Titel und Merkmalen
     17.12.2026 | 0.0.6 | Banner im Header, Sprachumschalter DE/EN, Datenschutz-Hinweis, neues Layout "Gut zu wissen", getönter Hintergrund
 -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <!-- Sicherheitsrichtlinie: Der sha256-Wert muss nach jeder Änderung am Skript neu berechnet werden -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dos.min.js 'sha256-9B68/AkL9gk0ngkhQo1jZCuEMfyOEnUzTxygNk/hYDs='; style-src 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src https://cdnjs.cloudflare.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dos.min.js 'sha256-rCcFGBKEY3MTDHofdoqKZRD+j9RW3arp2zIhltoDAh4='; style-src 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src https://cdnjs.cloudflare.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Markdown to HTML</title>
@@ -25,7 +26,7 @@ body { margin: 0; background: #fff; font-family: "Segoe UI", Helvetica, Arial, s
 .markdown-body pre code { white-space: pre; }
 
 @media print {
-    .siteHeader, .toolbar, #intro, .siteFooter { display: none !important; }
+    .siteHeader, .hero, .toolbar, #intro, .siteFooter { display: none !important; }
     body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff !important; }
     .markdown-body { max-width: none; padding: 0; }
     .markdown-body pre, .markdown-body pre code { white-space: pre-wrap !important; overflow-wrap: anywhere; }
@@ -41,7 +42,7 @@ main { flex: 1; }
 /* Header mit Banner */
 .siteHeader { position: relative; background: #0d1224; border-bottom: 3px solid transparent;
               border-image: linear-gradient(90deg, #22b8e0, #7a5af8, #f5873b) 1; }
-.siteHeader img { display: block; width: 100%; max-width: 1400px; height: auto; margin: 0 auto;
+.siteHeader img { display: block; width: 100%; max-width: 1100px; height: auto; max-height: 230px; object-fit: cover; margin: 0 auto;
                   -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
                   mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
 .srOnly { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
@@ -58,7 +59,12 @@ main { flex: 1; }
 .langSwitch button[aria-pressed="true"] { background: #fff; color: #0d1224; }
 .langSwitch button:focus-visible { outline: 2px solid #22b8e0; outline-offset: -2px; }
 
-.lead { margin: 0 auto; max-width: 760px; padding: 20px 16px 4px; text-align: center; color: #3d4a63; line-height: 1.5; }
+.hero { max-width: 760px; margin: 0 auto; padding: 28px 16px 8px; text-align: center; }
+.heroTitle { margin: 0 0 8px; font-size: 1.6rem; font-weight: 700; line-height: 1.25; color: #0d1224; }
+.lead { margin: 0 auto; max-width: 620px; color: #3d4a63; line-height: 1.55; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.chips li { padding: 4px 12px; border: 1px solid #c7d3ee; border-radius: 999px; background: rgba(255,255,255,.8);
+            color: #3d4a63; font-size: 13px; font-weight: 600; }
 
 .toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; align-items: center; padding: 12px 16px;
            background: rgba(255,255,255,.88); backdrop-filter: blur(6px); border-bottom: 1px solid #d3dbec;
@@ -120,7 +126,15 @@ body.dragging #dropZone, body.dragging .toolbar { border-color: #0969da; backgro
     <h1 class="srOnly">Markdown to HTML</h1>
     <img id="banner" src="Images/Banner.jpg" width="2016" height="480" alt="" data-i18n-alt="bannerAlt">
 </header>
-<p class="lead" data-i18n="lead"></p>
+<section class="hero">
+    <p class="heroTitle" data-i18n="heroTitle"></p>
+    <p class="lead" data-i18n="lead"></p>
+    <ul class="chips">
+        <li data-i18n="chip1"></li>
+        <li data-i18n="chip2"></li>
+        <li data-i18n="chip3"></li>
+    </ul>
+</section>
 
 <div class="toolbar">
     <button type="button" id="openButton" data-i18n="open">Datei öffnen</button>
@@ -144,7 +158,7 @@ body.dragging #dropZone, body.dragging .toolbar { border-color: #0969da; backgro
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>
         <div>
             <strong data-i18n="privTitle">100 % lokal – kein Upload</strong>
-            <span data-i18n="privText">Die Umwandlung passiert direkt in deinem Browser. Deine Dateien werden nicht auf einen Server hochgeladen oder übertragen.</span>
+            <span data-i18n="privText">Die Umwandlung passiert direkt im Browser. Dateien werden nicht auf einen Server hochgeladen oder übertragen.</span>
         </div>
     </div>
 
@@ -179,7 +193,7 @@ body.dragging #dropZone, body.dragging .toolbar { border-color: #0969da; backgro
         <div class="card">
             <div class="icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg></div>
             <h3 data-i18n="k3Title">Was passiert mit den Dateien?</h3>
-            <p data-i18n="k3Text">Sie bleiben im Browser. Nur die Programmbibliotheken kommen von cdnjs und jsDelivr, ohne deinen Inhalt zu senden. Web-Bilder aus der Datei werden von ihrer jeweiligen Adresse geladen.</p>
+            <p data-i18n="k3Text">Die Dateien bleiben im Browser. Nur die Programmbibliotheken kommen von cdnjs und jsDelivr, ohne dass Inhalte gesendet werden. Web-Bilder aus der Datei werden von ihrer jeweiligen Adresse geladen.</p>
         </div>
     </div>
 </section>
@@ -219,13 +233,15 @@ const texts = {
     de: {
         title: 'Markdown to HTML',
         bannerAlt: 'Markdown to HTML – 100 % lokal im Browser, kein Server-Upload',
-        lead: 'Wandelt Markdown-Dateien (.md) in HTML um, formatiert wie auf GitHub. Auch als PDF druckbar.',
+        heroTitle: 'Markdown-Dateien in HTML umwandeln',
+        lead: 'Markdown-Dateien (.md) öffnen und im GitHub-Stil anzeigen. Das Ergebnis lässt sich als HTML speichern oder als PDF drucken.',
+        chip1: 'GitHub-Stil', chip2: '100 % lokal', chip3: 'HTML und PDF',
         open: 'Datei öffnen', folder: 'Ordner öffnen', save: 'Als HTML speichern', print: 'Drucken / PDF',
         selectAria: 'Markdown-Datei wählen',
         dropTitle: 'Datei oder Ordner hierher ziehen',
         dropText: 'oder oben „Datei öffnen“ bzw. „Ordner öffnen“ wählen',
         privTitle: '100 % lokal – kein Upload',
-        privText: 'Die Umwandlung passiert direkt in deinem Browser. Deine Dateien werden nicht auf einen Server hochgeladen oder übertragen.',
+        privText: 'Die Umwandlung passiert direkt im Browser. Dateien werden nicht auf einen Server hochgeladen oder übertragen.',
         howTitle: 'So funktioniert es',
         s1Title: '1. Öffnen', s1Text: 'Markdown-Datei wählen. Bei Bildern aus dem Projekt den ganzen Ordner öffnen.',
         s2Title: '2. Prüfen', s2Text: 'Die Datei erscheint im GitHub-Stil. Lange Codezeilen lassen sich seitlich scrollen.',
@@ -233,7 +249,7 @@ const texts = {
         goodTitle: 'Gut zu wissen',
         k1Title: 'Was ist Markdown?', k1Text: 'Eine einfache Schreibweise für formatierten Text, häufig für Anleitungen wie README.md.',
         k2Title: 'HTML oder PDF?', k2Text: 'HTML ist in jedem Browser lesbar, und Code bleibt scrollbar. Im PDF werden lange Codezeilen umgebrochen, damit nichts fehlt.',
-        k3Title: 'Was passiert mit den Dateien?', k3Text: 'Sie bleiben im Browser. Nur die Programmbibliotheken kommen von cdnjs und jsDelivr, ohne deinen Inhalt zu senden. Web-Bilder aus der Datei werden von ihrer jeweiligen Adresse geladen.',
+        k3Title: 'Was passiert mit den Dateien?', k3Text: 'Die Dateien bleiben im Browser. Nur die Programmbibliotheken kommen von cdnjs und jsDelivr, ohne dass Inhalte gesendet werden. Web-Bilder aus der Datei werden von ihrer jeweiligen Adresse geladen.',
         statusIdle: 'Lokal im Browser – kein Upload.',
         statusFile: '{path}',
         statusMissing: '{path}: {count} Bild(er) nicht gefunden. Abhilfe: den Ordner öffnen, der sie enthält.',
@@ -243,7 +259,9 @@ const texts = {
     en: {
         title: 'Markdown to HTML',
         bannerAlt: 'Markdown to HTML – 100% local in the browser, no server upload',
-        lead: 'Converts Markdown files (.md) to HTML, styled like GitHub. Can also be printed as PDF.',
+        heroTitle: 'Convert Markdown files to HTML',
+        lead: 'Open Markdown files (.md) and view them in GitHub style. Save the result as HTML or print it as PDF.',
+        chip1: 'GitHub style', chip2: '100% local', chip3: 'HTML and PDF',
         open: 'Open file', folder: 'Open folder', save: 'Save as HTML', print: 'Print / PDF',
         selectAria: 'Choose Markdown file',
         dropTitle: 'Drag a file or folder here',
