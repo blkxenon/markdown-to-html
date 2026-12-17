@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<!--
+    Markdown to HTML (Darstellung im GitHub-Stil)
+    Autor   : Daniel H.
+    GitHub  : https://github.com/blkxenon
+    Version : 0.0.5
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<!-- Sicherheitsrichtlinie: Der sha256-Wert muss nach jeder Änderung am Skript neu berechnet werden -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dos.min.js 'sha256-2DOzZDuhHNic2+NoU/c+36PUrk4s52jjjLKXMLnDOnc='; style-src 'unsafe-inline' https://cdnjs.cloudflare.com; img-src data: https:; connect-src https://cdnjs.cloudflare.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown to HTML</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.5.1/github-markdown-light.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+<style id="pageStyle">
+body { margin: 0; background: #fff; font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+.markdown-body { max-width: 980px; margin: 0 auto; padding: 32px; box-sizing: border-box; }
+.markdown-body pre { overflow-x: auto; }
+.markdown-body pre code { white-space: pre; }
+
+@media print {
+    .siteHeader, .toolbar, #intro, .siteFooter { display: none !important; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .markdown-body { max-width: none; padding: 0; }
+    .markdown-body pre, .markdown-body pre code { white-space: pre-wrap !important; overflow-wrap: anywhere; }
+    .markdown-body table { display: table; width: 100%; overflow-wrap: anywhere; }
+}
+</style>
+<style>
+body { min-height: 100vh; display: flex; flex-direction: column; color: #1f2328; }
+main { flex: 1; }
+.siteHeader { background: #0d1117; color: #f0f6fc; padding: 40px 16px; text-align: center; }
+.siteHeader h1 { margin: 0 0 8px; font-size: 2rem; }
+.siteHeader p { margin: 0 auto; max-width: 620px; color: #9198a1; line-height: 1.5; }
+.toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; align-items: center; padding: 12px 16px;
+           background: #f6f8fa; border-bottom: 1px solid #d1d9e0; position: sticky; top: 0; z-index: 1; }
+.toolbar button, .toolbar select { padding: 7px 14px; border: 1px solid #d1d9e0; border-radius: 6px; background: #fff;
+                                   font: inherit; font-size: 14px; cursor: pointer; max-width: 100%; }
+.toolbar button:hover:enabled { background: #eff2f5; }
+.toolbar #openButton { background: #1f883d; border-color: #1f883d; color: #fff; }
+.toolbar button:disabled { opacity: .5; cursor: default; }
+#status { flex-basis: 100%; text-align: center; color: #59636e; font-size: 13px; }
+#intro { max-width: 916px; margin: 0 auto; padding: 32px 16px; }
+#dropZone { padding: 56px 16px; text-align: center; border: 2px dashed #d1d9e0; border-radius: 12px; color: #59636e; }
+#dropZone strong { display: block; margin-bottom: 6px; font-size: 1.2rem; color: #1f2328; }
+body.dragging #dropZone, body.dragging .toolbar { border-color: #0969da; background: #ddf4ff; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 16px 0 32px; }
+.card { border: 1px solid #d1d9e0; border-radius: 12px; padding: 20px; line-height: 1.5; }
+.card h3 { margin: 0 0 8px; font-size: 1rem; }
+.card p { margin: 0; color: #59636e; font-size: 14px; }
+#intro h2 { font-size: 1.25rem; }
+#intro dt { font-weight: 600; margin-top: 16px; }
+#intro dd { margin: 4px 0 0; color: #59636e; line-height: 1.5; }
+.siteFooter { padding: 20px 16px; text-align: center; font-size: 13px; color: #59636e; border-top: 1px solid #d1d9e0; }
+.siteFooter a { color: #0969da; }
+</style>
+</head>
+<body>
+
+<header class="siteHeader">
+    <h1>Markdown to HTML</h1>
+    <p>Wandelt Markdown-Dateien (.md) in HTML um, formatiert wie auf GitHub. Auch als PDF druckbar.</p>
+</header>
+
+<div class="toolbar">
+    <button type="button" id="openButton">Datei öffnen</button>
+    <button type="button" id="folderButton">Ordner öffnen</button>
+    <select id="fileSelect" aria-label="Markdown-Datei wählen" hidden></select>
+    <button type="button" id="saveButton" disabled>Als HTML speichern</button>
+    <button type="button" id="printButton" disabled>Drucken / PDF</button>
+    <span id="status">Dateien werden nicht hochgeladen.</span>
+    <input type="file" id="fileInput" accept=".md,.markdown,.txt" hidden>
+    <input type="file" id="folderInput" webkitdirectory hidden>
+</div>
+
+<main>
+<section id="intro">
+    <div id="dropZone">
+        <strong>Datei oder Ordner hierher ziehen</strong>
+        oder oben „Datei öffnen“ bzw. „Ordner öffnen“ wählen
+    </div>
+
+    <h2>So funktioniert es</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>1. Öffnen</h3>
+            <p>Markdown-Datei wählen. Bei Bildern aus dem Projekt den ganzen Ordner öffnen.</p>
+        </div>
+        <div class="card">
+            <h3>2. Prüfen</h3>
+            <p>Die Datei erscheint im GitHub-Stil. Lange Codezeilen lassen sich seitlich scrollen.</p>
+        </div>
+        <div class="card">
+            <h3>3. Speichern</h3>
+            <p>Das Ergebnis als HTML-Datei speichern oder als PDF drucken.</p>
+        </div>
+    </div>
+
+    <h2>Gut zu wissen</h2>
+    <dl>
+        <dt>Was ist Markdown?</dt>
+        <dd>Eine einfache Schreibweise für formatierten Text, häufig für Anleitungen wie README.md.</dd>
+        <dt>HTML oder PDF?</dt>
+        <dd>HTML ist in jedem Browser lesbar, und Code bleibt scrollbar. Im PDF werden lange Codezeilen umgebrochen, damit nichts fehlt.</dd>
+        <dt>Was passiert mit den Dateien?</dt>
+        <dd>Die Verarbeitung erfolgt im Browser, ohne Upload. Programmbibliotheken kommen von cdnjs, Web-Bilder aus der Datei von ihrer jeweiligen Adresse.</dd>
+    </dl>
+</section>
+
+<article class="markdown-body" id="content" hidden></article>
+</main>
+
+<footer class="siteFooter">
+    © <span id="year">2026</span> Daniel H. · <a href="https://github.com/blkxenon" target="_blank" rel="noopener">github.com/blkxenon</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dos.min.js"></script>
+<script>
+const openButton  = document.getElementById('openButton');   // Button: Datei auswählen
+const saveButton  = document.getElementById('saveButton');   // Button: HTML speichern
+const printButton = document.getElementById('printButton');  // Button: Drucken / PDF
+const fileInput   = document.getElementById('fileInput');    // Verstecktes Dateiauswahlfeld
+const folderButton = document.getElementById('folderButton'); // Button: Ordner auswählen
+const folderInput  = document.getElementById('folderInput');  // Verstecktes Ordnerauswahlfeld
+const fileSelect   = document.getElementById('fileSelect');   // Auswahl bei mehreren MD-Dateien
+const statusText  = document.getElementById('status');       // Statusanzeige
+const intro       = document.getElementById('intro');        // Erklärungen und Ablagefläche
+const content     = document.getElementById('content');      // Bereich für das Ergebnis
+
+let fileName = 'dokument';   // Name der geladenen Datei ohne Endung
+let files = new Map();       // Geladene Dateien: relativer Pfad -> Datei
+
+// Erzeugt eine Sprungmarke wie bei GitHub
+function addHeadingIds() {
+    const used = new Map();   // Bereits vergebene Sprungmarken mit Anzahl
+    content.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(heading => {   // heading: Überschrift
+        const slug = heading.textContent.trim().toLowerCase()                // Basisname der Sprungmarke
+            .replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
+        const count = used.get(slug) || 0;                                   // Frühere Treffer
+        used.set(slug, count + 1);
+        heading.id = count ? `${slug}-${count}` : slug;
+    });
+}
+
+// Liest eine Datei als Data-URL (eingebettetes Bild)
+function toDataUrl(file) {   // file: Bilddatei
+    return new Promise((resolve, reject) => {   // resolve/reject: Erfolg / Fehler
+        const reader = new FileReader();        // Dateileser
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+    });
+}
+
+// Löst einen relativen Bildpfad ausgehend von der MD-Datei auf
+function resolvePath(mdPath, src) {   // mdPath: Pfad der MD-Datei, src: Bildpfad
+    let target = src.split(/[?#]/)[0];   // Pfad ohne Zusätze
+    try { target = decodeURIComponent(target); } catch { /* unverändert lassen */ }
+    const folders = mdPath.split('/').slice(0, -1);   // Ordner der MD-Datei
+    const parts = target.startsWith('/') ? folders.slice(0, 1) : folders;   // Startpunkt
+    for (const part of target.split('/')) {   // part: Pfadbestandteil
+        if (part === '..') parts.pop();
+        else if (part && part !== '.') parts.push(part);
+    }
+    return parts.join('/');
+}
+
+// Zeigt eine Markdown-Datei aus den geladenen Dateien an
+async function showFile(path) {   // path: relativer Pfad der MD-Datei
+    try {
+        const markdown = await files.get(path).text();             // Inhalt der Datei
+        const rawHtml  = marked.parse(markdown, { gfm: true });    // Ungeprüftes HTML
+        const template = document.createElement('template');       // Puffer, lädt noch nichts
+        template.innerHTML = DOMPurify.sanitize(rawHtml, {
+            FORBID_TAGS: ['style', 'form', 'button', 'select', 'textarea'],
+            FORBID_ATTR: ['style', 'srcset']
+        });
+
+        let missing = 0;   // Anzahl nicht gefundener Bilder
+        for (const image of template.content.querySelectorAll('img[src]')) {   // image: Bild-Element
+            const src = image.getAttribute('src');                             // Angegebener Bildpfad
+            if (/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(src)) continue;             // Web-Adressen bleiben
+            const target = resolvePath(path, src);                             // Pfad im Ordner
+            const file = /\.(png|jpe?g|gif|svg|webp|avif|bmp|ico)$/i.test(target)   // Nur Bilder einbetten
+                ? files.get(target) : undefined;
+            if (file) image.setAttribute('src', await toDataUrl(file));
+            else missing++;
+        }
+
+        content.replaceChildren(template.content);
+        addHeadingIds();
+        content.querySelectorAll('pre code[class*="language-"]')
+            .forEach(block => hljs.highlightElement(block));       // block: Codeblock
+
+        fileName = path.split('/').pop().replace(/\.[^.]+$/, '');
+        document.title = fileName;
+        statusText.textContent = missing
+            ? `${path}: ${missing} Bild(er) nicht gefunden. Abhilfe: den Ordner öffnen, der sie enthält.`
+            : path;
+        intro.hidden = true;
+        content.hidden = false;
+        saveButton.disabled = false;
+        printButton.disabled = false;
+    } catch (error) {   // error: aufgetretener Fehler
+        statusText.textContent = 'Fehler: ' + error.message;
+    }
+}
+
+// Übernimmt neue Dateien und füllt die Auswahlliste
+function loadFiles(entries) {   // entries: Liste aus [Pfad, Datei]
+    const depth = path => path.split('/').length;   // Ordnertiefe eines Pfads
+    const isReadme = path => /(^|\/)readme\.(md|markdown)$/i.test(path);   // README-Prüfung
+    const paths = entries.map(([path]) => path)     // Alle Markdown-Pfade, sortiert
+        .filter(path => /\.(md|markdown|txt)$/i.test(path))
+        .sort((a, b) => depth(a) - depth(b) || isReadme(b) - isReadme(a) || a.localeCompare(b));   // a, b: Pfade
+
+    if (!paths.length) {
+        statusText.textContent = 'Keine Markdown-Datei gefunden.';
+        return;
+    }
+    files = new Map(entries);
+    fileSelect.replaceChildren(...paths.map(path => new Option(path, path)));
+    fileSelect.hidden = paths.length < 2;
+    showFile(paths[0]);
+}
+
+// Liest eine abgelegte Datei oder einen Ordner samt Unterordnern ein
+async function readEntry(entry, result) {   // entry: Datei/Ordner, result: Sammelliste
+    if (entry.isFile) {
+        const file = await new Promise((resolve, reject) => entry.file(resolve, reject));   // resolve/reject: Rückgabe
+        result.push([entry.fullPath.slice(1), file]);
+        return;
+    }
+    const reader = entry.createReader();   // Ordnerleser
+    let batch;                             // Aktueller Block von Einträgen
+    do {
+        batch = await new Promise((resolve, reject) => reader.readEntries(resolve, reject));   // resolve/reject: Rückgabe
+        for (const child of batch) await readEntry(child, result);                             // child: Untereintrag
+    } while (batch.length);
+}
+
+// Speichert das Ergebnis als eigenständige HTML-Datei
+async function saveHtml() {
+    const sheets = Array.from(document.querySelectorAll('link[rel="stylesheet"]'));   // Externe Stylesheets
+    const styles = await Promise.all(sheets.map(async sheet => {                      // sheet: ein Stylesheet
+        try {
+            const response = await fetch(sheet.href);   // Antwort des CDN
+            if (!response.ok) throw new Error(response.status);
+            return `<style>${await response.text()}</style>`;
+        } catch {
+            return sheet.outerHTML;                     // Ersatz: nur verlinken
+        }
+    }));
+
+    const title = document.createElement('title');   // Sicher kodierter Seitentitel
+    title.textContent = fileName;
+
+    const html = '<!DOCTYPE html>\n<html lang="de"><head><meta charset="utf-8">'      // Fertiges Dokument
+        + '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        + '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; '
+        + 'style-src \'unsafe-inline\' https://cdnjs.cloudflare.com; img-src data: https:">'
+        + title.outerHTML + styles.join('')
+        + document.getElementById('pageStyle').outerHTML
+        + '</head><body><article class="markdown-body">' + content.innerHTML
+        + '</article></body></html>';
+
+    const link = document.createElement('a');   // Temporärer Download-Link
+    link.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    link.download = fileName + '.html';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+const startYear = 2026;                          // Erstes Copyright-Jahr
+const currentYear = new Date().getFullYear();    // Aktuelles Jahr
+document.getElementById('year').textContent =
+    currentYear > startYear ? `${startYear}–${currentYear}` : startYear;
+
+openButton.addEventListener('click', () => fileInput.click());
+folderButton.addEventListener('click', () => folderInput.click());
+saveButton.addEventListener('click', saveHtml);
+printButton.addEventListener('click', () => window.print());
+fileSelect.addEventListener('change', () => showFile(fileSelect.value));
+for (const input of [fileInput, folderInput]) {   // input: Auswahlfeld
+    input.addEventListener('change', () => {
+        if (input.files.length) {
+            loadFiles(Array.from(input.files, file => [file.webkitRelativePath || file.name, file]));   // file: Datei
+        }
+        input.value = '';   // Dieselbe Auswahl erneut möglich machen
+    });
+}
+
+document.addEventListener('dragover', event => {    // event: Ziehen über der Seite
+    event.preventDefault();
+    document.body.classList.add('dragging');
+});
+document.addEventListener('dragleave', event => {   // event: Ziehen verlässt ein Element
+    if (!event.relatedTarget) document.body.classList.remove('dragging');
+});
+document.addEventListener('drop', async event => {   // event: Datei oder Ordner abgelegt
+    event.preventDefault();
+    document.body.classList.remove('dragging');
+    const dropped = Array.from(event.dataTransfer.items)     // Abgelegte Einträge
+        .map(item => item.webkitGetAsEntry())                // item: gezogenes Element
+        .filter(Boolean);
+    const result = [];                                       // Gesammelte [Pfad, Datei]
+    try {
+        for (const entry of dropped) await readEntry(entry, result);   // entry: Datei/Ordner
+        if (result.length) loadFiles(result);
+    } catch (error) {   // error: aufgetretener Fehler
+        statusText.textContent = 'Fehler: ' + error.message;
+    }
+});
+</script>
+</body>
+</html>
