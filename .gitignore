@@ -1,0 +1,18 @@
+# Alles ausschließen, nur die erlaubten Einträge unten bleiben im Repository.
+*
+
+# Die .gitignore selbst wird zugelassen.
+!.gitignore
+
+# Die Hauptdatei index.html wird zugelassen.
+!index.html
+
+# Die Lizenzdatei wird zugelassen.
+!LICENSE
+
+# Der Ordner "Images" mit allen Inhalten wird zugelassen.
+!Images/
+!Images/**
+
+# Der Ordner "Alte Versionen" wird ausgeschlossen.
+/Alte Versionen/

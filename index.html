@@ -3,13 +3,16 @@
     Markdown to HTML (Darstellung im GitHub-Stil)
     Autor   : Daniel H.
     GitHub  : https://github.com/blkxenon
-    Version : 0.0.5
+    Version : 0.0.6
+
+    Changelog
+    17.12.2026 | 0.0.6 | Banner im Header, Sprachumschalter DE/EN, Datenschutz-Hinweis, neues Layout "Gut zu wissen", getönter Hintergrund
 -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <!-- Sicherheitsrichtlinie: Der sha256-Wert muss nach jeder Änderung am Skript neu berechnet werden -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dos.min.js 'sha256-2DOzZDuhHNic2+NoU/c+36PUrk4s52jjjLKXMLnDOnc='; style-src 'unsafe-inline' https://cdnjs.cloudflare.com; img-src data: https:; connect-src https://cdnjs.cloudflare.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dos.min.js 'sha256-9B68/AkL9gk0ngkhQo1jZCuEMfyOEnUzTxygNk/hYDs='; style-src 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src https://cdnjs.cloudflare.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Markdown to HTML</title>
@@ -23,55 +26,109 @@ body { margin: 0; background: #fff; font-family: "Segoe UI", Helvetica, Arial, s
 
 @media print {
     .siteHeader, .toolbar, #intro, .siteFooter { display: none !important; }
-    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff !important; }
     .markdown-body { max-width: none; padding: 0; }
     .markdown-body pre, .markdown-body pre code { white-space: pre-wrap !important; overflow-wrap: anywhere; }
     .markdown-body table { display: table; width: 100%; overflow-wrap: anywhere; }
 }
 </style>
 <style>
-body { min-height: 100vh; display: flex; flex-direction: column; color: #1f2328; }
+/* Seitenrahmen: leicht bläulicher Hintergrund passend zum Banner (nur hier, nicht im gespeicherten HTML) */
+body { min-height: 100vh; display: flex; flex-direction: column; color: #1f2328;
+       background: #f3f6fc linear-gradient(180deg, #e6ecf9 0, #f3f6fc 480px) no-repeat; }
 main { flex: 1; }
-.siteHeader { background: #0d1117; color: #f0f6fc; padding: 40px 16px; text-align: center; }
-.siteHeader h1 { margin: 0 0 8px; font-size: 2rem; }
-.siteHeader p { margin: 0 auto; max-width: 620px; color: #9198a1; line-height: 1.5; }
+
+/* Header mit Banner */
+.siteHeader { position: relative; background: #0d1224; border-bottom: 3px solid transparent;
+              border-image: linear-gradient(90deg, #22b8e0, #7a5af8, #f5873b) 1; }
+.siteHeader img { display: block; width: 100%; max-width: 1400px; height: auto; margin: 0 auto;
+                  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+                  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.srOnly { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+          clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Sprachumschalter oben rechts */
+.langSwitch { position: absolute; top: 12px; right: 16px; z-index: 2; display: flex;
+              border: 1px solid rgba(255,255,255,.3); border-radius: 8px; overflow: hidden;
+              background: rgba(13,18,36,.6); backdrop-filter: blur(4px); }
+.langSwitch button { padding: 5px 12px; border: 0; background: transparent; color: #c9d1e6;
+                     font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.langSwitch button + button { border-left: 1px solid rgba(255,255,255,.3); }
+.langSwitch button:hover { background: rgba(255,255,255,.12); }
+.langSwitch button[aria-pressed="true"] { background: #fff; color: #0d1224; }
+.langSwitch button:focus-visible { outline: 2px solid #22b8e0; outline-offset: -2px; }
+
+.lead { margin: 0 auto; max-width: 760px; padding: 20px 16px 4px; text-align: center; color: #3d4a63; line-height: 1.5; }
+
 .toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; align-items: center; padding: 12px 16px;
-           background: #f6f8fa; border-bottom: 1px solid #d1d9e0; position: sticky; top: 0; z-index: 1; }
-.toolbar button, .toolbar select { padding: 7px 14px; border: 1px solid #d1d9e0; border-radius: 6px; background: #fff;
+           background: rgba(255,255,255,.88); backdrop-filter: blur(6px); border-bottom: 1px solid #d3dbec;
+           position: sticky; top: 0; z-index: 1; }
+.toolbar button, .toolbar select { padding: 7px 14px; border: 1px solid #ccd5e8; border-radius: 6px; background: #fff;
                                    font: inherit; font-size: 14px; cursor: pointer; max-width: 100%; }
-.toolbar button:hover:enabled { background: #eff2f5; }
-.toolbar #openButton { background: #1f883d; border-color: #1f883d; color: #fff; }
+.toolbar button:hover:enabled { background: #eef2fb; }
+.toolbar #openButton { background: linear-gradient(135deg, #2563eb, #6d4aff); border-color: #4f46e5; color: #fff; }
+.toolbar #openButton:hover:enabled { filter: brightness(1.08); background: linear-gradient(135deg, #2563eb, #6d4aff); }
 .toolbar button:disabled { opacity: .5; cursor: default; }
 #status { flex-basis: 100%; text-align: center; color: #59636e; font-size: 13px; }
+
 #intro { max-width: 916px; margin: 0 auto; padding: 32px 16px; }
-#dropZone { padding: 56px 16px; text-align: center; border: 2px dashed #d1d9e0; border-radius: 12px; color: #59636e; }
+#intro h2 { font-size: 1.25rem; margin: 32px 0 0; }
+#dropZone { padding: 56px 16px; text-align: center; border: 2px dashed #b9c5e0; border-radius: 12px; color: #59636e; background: rgba(255,255,255,.7); }
 #dropZone strong { display: block; margin-bottom: 6px; font-size: 1.2rem; color: #1f2328; }
 body.dragging #dropZone, body.dragging .toolbar { border-color: #0969da; background: #ddf4ff; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 16px 0 32px; }
-.card { border: 1px solid #d1d9e0; border-radius: 12px; padding: 20px; line-height: 1.5; }
+
+/* Hinweis im GitHub-Stil (Callout) */
+.callout { display: flex; gap: 12px; align-items: flex-start; margin: 16px 0 0; padding: 14px 16px;
+           background: #effaf1; border: 1px solid #b7e2c1; border-left: 4px solid #1a7f37; border-radius: 6px; line-height: 1.5; }
+.callout svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: #1a7f37; }
+.callout strong { display: block; color: #1a7f37; margin-bottom: 2px; }
+.callout span { color: #1f2328; font-size: 14px; }
+
+/* Karten */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 16px 0 0; }
+.card { border: 1px solid #d3dbec; border-radius: 12px; padding: 20px; line-height: 1.5; background: #fff;
+        transition: border-color .15s, box-shadow .15s; }
+.card:hover { border-color: #9db4e6; box-shadow: 0 4px 14px rgba(60,80,140,.1); }
 .card h3 { margin: 0 0 8px; font-size: 1rem; }
 .card p { margin: 0; color: #59636e; font-size: 14px; }
-#intro h2 { font-size: 1.25rem; }
-#intro dt { font-weight: 600; margin-top: 16px; }
-#intro dd { margin: 4px 0 0; color: #59636e; line-height: 1.5; }
-.siteFooter { padding: 20px 16px; text-align: center; font-size: 13px; color: #59636e; border-top: 1px solid #d1d9e0; }
+.card .icon { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-bottom: 12px;
+              border-radius: 8px; background: #ddf4ff; color: #0969da; }
+.card .icon svg { width: 18px; height: 18px; }
+
+/* Ergebnis als weiße Karte im GitHub-Stil */
+#content { background: #fff; border: 1px solid #d3dbec; border-radius: 12px; margin: 24px auto; width: calc(100% - 32px); }
+
+.siteFooter { padding: 20px 16px; text-align: center; font-size: 13px; color: #59636e; border-top: 1px solid #d3dbec; background: rgba(255,255,255,.6); }
 .siteFooter a { color: #0969da; }
+
+@media (max-width: 520px) {
+    .langSwitch { top: 6px; right: 6px; }
+    #content { width: 100%; margin: 0; border-radius: 0; border-left: 0; border-right: 0; }
+}
+@media print {
+    #content { border: 0; border-radius: 0; margin: 0; width: auto; }
+}
 </style>
 </head>
 <body>
 
 <header class="siteHeader">
-    <h1>Markdown to HTML</h1>
-    <p>Wandelt Markdown-Dateien (.md) in HTML um, formatiert wie auf GitHub. Auch als PDF druckbar.</p>
+    <div class="langSwitch" role="group" aria-label="Sprache / Language">
+        <button type="button" data-lang="de" aria-pressed="true">DE</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <h1 class="srOnly">Markdown to HTML</h1>
+    <img id="banner" src="Images/Banner.jpg" width="2016" height="480" alt="" data-i18n-alt="bannerAlt">
 </header>
+<p class="lead" data-i18n="lead"></p>
 
 <div class="toolbar">
-    <button type="button" id="openButton">Datei öffnen</button>
-    <button type="button" id="folderButton">Ordner öffnen</button>
-    <select id="fileSelect" aria-label="Markdown-Datei wählen" hidden></select>
-    <button type="button" id="saveButton" disabled>Als HTML speichern</button>
-    <button type="button" id="printButton" disabled>Drucken / PDF</button>
-    <span id="status">Dateien werden nicht hochgeladen.</span>
+    <button type="button" id="openButton" data-i18n="open">Datei öffnen</button>
+    <button type="button" id="folderButton" data-i18n="folder">Ordner öffnen</button>
+    <select id="fileSelect" aria-label="Markdown-Datei wählen" data-i18n-aria="selectAria" hidden></select>
+    <button type="button" id="saveButton" data-i18n="save" disabled>Als HTML speichern</button>
+    <button type="button" id="printButton" data-i18n="print" disabled>Drucken / PDF</button>
+    <span id="status" aria-live="polite"></span>
     <input type="file" id="fileInput" accept=".md,.markdown,.txt" hidden>
     <input type="file" id="folderInput" webkitdirectory hidden>
 </div>
@@ -79,35 +136,52 @@ body.dragging #dropZone, body.dragging .toolbar { border-color: #0969da; backgro
 <main>
 <section id="intro">
     <div id="dropZone">
-        <strong>Datei oder Ordner hierher ziehen</strong>
-        oder oben „Datei öffnen“ bzw. „Ordner öffnen“ wählen
+        <strong data-i18n="dropTitle">Datei oder Ordner hierher ziehen</strong>
+        <span data-i18n="dropText">oder oben „Datei öffnen“ bzw. „Ordner öffnen“ wählen</span>
     </div>
 
-    <h2>So funktioniert es</h2>
+    <div class="callout" role="note">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>
+        <div>
+            <strong data-i18n="privTitle">100 % lokal – kein Upload</strong>
+            <span data-i18n="privText">Die Umwandlung passiert direkt in deinem Browser. Deine Dateien werden nicht auf einen Server hochgeladen oder übertragen.</span>
+        </div>
+    </div>
+
+    <h2 data-i18n="howTitle">So funktioniert es</h2>
     <div class="cards">
         <div class="card">
-            <h3>1. Öffnen</h3>
-            <p>Markdown-Datei wählen. Bei Bildern aus dem Projekt den ganzen Ordner öffnen.</p>
+            <h3 data-i18n="s1Title">1. Öffnen</h3>
+            <p data-i18n="s1Text">Markdown-Datei wählen. Bei Bildern aus dem Projekt den ganzen Ordner öffnen.</p>
         </div>
         <div class="card">
-            <h3>2. Prüfen</h3>
-            <p>Die Datei erscheint im GitHub-Stil. Lange Codezeilen lassen sich seitlich scrollen.</p>
+            <h3 data-i18n="s2Title">2. Prüfen</h3>
+            <p data-i18n="s2Text">Die Datei erscheint im GitHub-Stil. Lange Codezeilen lassen sich seitlich scrollen.</p>
         </div>
         <div class="card">
-            <h3>3. Speichern</h3>
-            <p>Das Ergebnis als HTML-Datei speichern oder als PDF drucken.</p>
+            <h3 data-i18n="s3Title">3. Speichern</h3>
+            <p data-i18n="s3Text">Das Ergebnis als HTML-Datei speichern oder als PDF drucken.</p>
         </div>
     </div>
 
-    <h2>Gut zu wissen</h2>
-    <dl>
-        <dt>Was ist Markdown?</dt>
-        <dd>Eine einfache Schreibweise für formatierten Text, häufig für Anleitungen wie README.md.</dd>
-        <dt>HTML oder PDF?</dt>
-        <dd>HTML ist in jedem Browser lesbar, und Code bleibt scrollbar. Im PDF werden lange Codezeilen umgebrochen, damit nichts fehlt.</dd>
-        <dt>Was passiert mit den Dateien?</dt>
-        <dd>Die Verarbeitung erfolgt im Browser, ohne Upload. Programmbibliotheken kommen von cdnjs, Web-Bilder aus der Datei von ihrer jeweiligen Adresse.</dd>
-    </dl>
+    <h2 data-i18n="goodTitle">Gut zu wissen</h2>
+    <div class="cards">
+        <div class="card">
+            <div class="icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="14" height="10" rx="2"/><path d="M3.5 10V6l1.75 2L7 6v4M11 6v4m-1.5-1.5L11 10l1.5-1.5"/></svg></div>
+            <h3 data-i18n="k1Title">Was ist Markdown?</h3>
+            <p data-i18n="k1Text">Eine einfache Schreibweise für formatierten Text, häufig für Anleitungen wie README.md.</p>
+        </div>
+        <div class="card">
+            <div class="icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 3 7 13"/></svg></div>
+            <h3 data-i18n="k2Title">HTML oder PDF?</h3>
+            <p data-i18n="k2Text">HTML ist in jedem Browser lesbar, und Code bleibt scrollbar. Im PDF werden lange Codezeilen umgebrochen, damit nichts fehlt.</p>
+        </div>
+        <div class="card">
+            <div class="icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg></div>
+            <h3 data-i18n="k3Title">Was passiert mit den Dateien?</h3>
+            <p data-i18n="k3Text">Sie bleiben im Browser. Nur die Programmbibliotheken kommen von cdnjs und jsDelivr, ohne deinen Inhalt zu senden. Web-Bilder aus der Datei werden von ihrer jeweiligen Adresse geladen.</p>
+        </div>
+    </div>
 </section>
 
 <article class="markdown-body" id="content" hidden></article>
@@ -133,9 +207,90 @@ const fileSelect   = document.getElementById('fileSelect');   // Auswahl bei meh
 const statusText  = document.getElementById('status');       // Statusanzeige
 const intro       = document.getElementById('intro');        // Erklärungen und Ablagefläche
 const content     = document.getElementById('content');      // Bereich für das Ergebnis
+const banner      = document.getElementById('banner');       // Banner im Header
 
-let fileName = 'dokument';   // Name der geladenen Datei ohne Endung
+let fileName = null;         // Name der geladenen Datei ohne Endung (null = noch keine Datei)
 let files = new Map();       // Geladene Dateien: relativer Pfad -> Datei
+let lang = 'de';             // Aktuelle Sprache: 'de' oder 'en'
+let statusState = { key: 'statusIdle', params: {} };   // Aktuelle Statusmeldung (Schlüssel + Werte)
+
+// Texte der Oberfläche je Sprache
+const texts = {
+    de: {
+        title: 'Markdown to HTML',
+        bannerAlt: 'Markdown to HTML – 100 % lokal im Browser, kein Server-Upload',
+        lead: 'Wandelt Markdown-Dateien (.md) in HTML um, formatiert wie auf GitHub. Auch als PDF druckbar.',
+        open: 'Datei öffnen', folder: 'Ordner öffnen', save: 'Als HTML speichern', print: 'Drucken / PDF',
+        selectAria: 'Markdown-Datei wählen',
+        dropTitle: 'Datei oder Ordner hierher ziehen',
+        dropText: 'oder oben „Datei öffnen“ bzw. „Ordner öffnen“ wählen',
+        privTitle: '100 % lokal – kein Upload',
+        privText: 'Die Umwandlung passiert direkt in deinem Browser. Deine Dateien werden nicht auf einen Server hochgeladen oder übertragen.',
+        howTitle: 'So funktioniert es',
+        s1Title: '1. Öffnen', s1Text: 'Markdown-Datei wählen. Bei Bildern aus dem Projekt den ganzen Ordner öffnen.',
+        s2Title: '2. Prüfen', s2Text: 'Die Datei erscheint im GitHub-Stil. Lange Codezeilen lassen sich seitlich scrollen.',
+        s3Title: '3. Speichern', s3Text: 'Das Ergebnis als HTML-Datei speichern oder als PDF drucken.',
+        goodTitle: 'Gut zu wissen',
+        k1Title: 'Was ist Markdown?', k1Text: 'Eine einfache Schreibweise für formatierten Text, häufig für Anleitungen wie README.md.',
+        k2Title: 'HTML oder PDF?', k2Text: 'HTML ist in jedem Browser lesbar, und Code bleibt scrollbar. Im PDF werden lange Codezeilen umgebrochen, damit nichts fehlt.',
+        k3Title: 'Was passiert mit den Dateien?', k3Text: 'Sie bleiben im Browser. Nur die Programmbibliotheken kommen von cdnjs und jsDelivr, ohne deinen Inhalt zu senden. Web-Bilder aus der Datei werden von ihrer jeweiligen Adresse geladen.',
+        statusIdle: 'Lokal im Browser – kein Upload.',
+        statusFile: '{path}',
+        statusMissing: '{path}: {count} Bild(er) nicht gefunden. Abhilfe: den Ordner öffnen, der sie enthält.',
+        statusNoMd: 'Keine Markdown-Datei gefunden.',
+        statusError: 'Fehler: {message}'
+    },
+    en: {
+        title: 'Markdown to HTML',
+        bannerAlt: 'Markdown to HTML – 100% local in the browser, no server upload',
+        lead: 'Converts Markdown files (.md) to HTML, styled like GitHub. Can also be printed as PDF.',
+        open: 'Open file', folder: 'Open folder', save: 'Save as HTML', print: 'Print / PDF',
+        selectAria: 'Choose Markdown file',
+        dropTitle: 'Drag a file or folder here',
+        dropText: 'or use “Open file” or “Open folder” above',
+        privTitle: '100% local – no upload',
+        privText: 'The conversion happens right in your browser. Your files are not uploaded or sent to any server.',
+        howTitle: 'How it works',
+        s1Title: '1. Open', s1Text: 'Choose a Markdown file. For images from the project, open the whole folder.',
+        s2Title: '2. Review', s2Text: 'The file appears in GitHub style. Long code lines scroll sideways.',
+        s3Title: '3. Save', s3Text: 'Save the result as an HTML file or print it as PDF.',
+        goodTitle: 'Good to know',
+        k1Title: 'What is Markdown?', k1Text: 'A simple way to write formatted text, often used for guides such as README.md.',
+        k2Title: 'HTML or PDF?', k2Text: 'HTML opens in any browser and code stays scrollable. In the PDF, long code lines are wrapped so nothing is cut off.',
+        k3Title: 'What happens to my files?', k3Text: 'They stay in the browser. Only the program libraries are loaded from cdnjs and jsDelivr, without sending your content. Web images in the file are loaded from their own address.',
+        statusIdle: 'Local in your browser – no upload.',
+        statusFile: '{path}',
+        statusMissing: '{path}: {count} image(s) not found. Fix: open the folder that contains them.',
+        statusNoMd: 'No Markdown file found.',
+        statusError: 'Error: {message}'
+    }
+};
+
+// Liefert einen Text in der aktuellen Sprache und setzt {Platzhalter} ein
+function t(key, params = {}) {   // key: Textschlüssel, params: Werte für Platzhalter
+    return (texts[lang][key] || key).replace(/\{(\w+)\}/g, (_, name) => params[name] ?? '');   // name: Platzhaltername
+}
+
+// Setzt die Statusmeldung (wird bei Sprachwechsel neu übersetzt)
+function setStatus(key, params = {}) {   // key: Textschlüssel, params: Werte für Platzhalter
+    statusState = { key, params };
+    statusText.textContent = t(key, params);
+}
+
+// Wendet die gewählte Sprache auf die ganze Seite an
+function applyLang(newLang) {   // newLang: 'de' oder 'en'
+    lang = newLang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(element => { element.textContent = t(element.dataset.i18n); });         // element: Text-Element
+    document.querySelectorAll('[data-i18n-aria]').forEach(element => { element.setAttribute('aria-label', t(element.dataset.i18nAria)); });   // element: Element mit aria-label
+    document.querySelectorAll('[data-i18n-alt]').forEach(element => { element.setAttribute('alt', t(element.dataset.i18nAlt)); });         // element: Bild mit alt-Text
+    document.querySelectorAll('.langSwitch button').forEach(button => {                                                     // button: Sprachknopf
+        button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+    });
+    document.title = fileName || t('title');
+    statusText.textContent = t(statusState.key, statusState.params);
+    try { localStorage.setItem('lang', lang); } catch { /* Speichern nicht möglich, egal */ }
+}
 
 // Erzeugt eine Sprungmarke wie bei GitHub
 function addHeadingIds() {
@@ -201,15 +356,14 @@ async function showFile(path) {   // path: relativer Pfad der MD-Datei
 
         fileName = path.split('/').pop().replace(/\.[^.]+$/, '');
         document.title = fileName;
-        statusText.textContent = missing
-            ? `${path}: ${missing} Bild(er) nicht gefunden. Abhilfe: den Ordner öffnen, der sie enthält.`
-            : path;
+        if (missing) setStatus('statusMissing', { path, count: missing });
+        else setStatus('statusFile', { path });
         intro.hidden = true;
         content.hidden = false;
         saveButton.disabled = false;
         printButton.disabled = false;
     } catch (error) {   // error: aufgetretener Fehler
-        statusText.textContent = 'Fehler: ' + error.message;
+        setStatus('statusError', { message: error.message });
     }
 }
 
@@ -222,7 +376,7 @@ function loadFiles(entries) {   // entries: Liste aus [Pfad, Datei]
         .sort((a, b) => depth(a) - depth(b) || isReadme(b) - isReadme(a) || a.localeCompare(b));   // a, b: Pfade
 
     if (!paths.length) {
-        statusText.textContent = 'Keine Markdown-Datei gefunden.';
+        setStatus('statusNoMd');
         return;
     }
     files = new Map(entries);
@@ -262,7 +416,7 @@ async function saveHtml() {
     const title = document.createElement('title');   // Sicher kodierter Seitentitel
     title.textContent = fileName;
 
-    const html = '<!DOCTYPE html>\n<html lang="de"><head><meta charset="utf-8">'      // Fertiges Dokument
+    const html = `<!DOCTYPE html>\n<html lang="${lang}"><head><meta charset="utf-8">`      // Fertiges Dokument
         + '<meta name="viewport" content="width=device-width, initial-scale=1">'
         + '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; '
         + 'style-src \'unsafe-inline\' https://cdnjs.cloudflare.com; img-src data: https:">'
@@ -278,10 +432,26 @@ async function saveHtml() {
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 
+// Banner: Lässt sich das lokale Bild nicht laden, wird der volle Link auf GitHub Pages verwendet
+const bannerFallback = 'https://blkxenon.github.io/markdown-to-html/Images/Banner.jpg';   // Ersatzadresse des Banners
+function useBannerFallback() {
+    if (banner.src !== bannerFallback) banner.src = bannerFallback;
+}
+banner.addEventListener('error', useBannerFallback, { once: true });
+if (banner.complete && banner.naturalWidth === 0) useBannerFallback();   // Fehler trat schon vor dem Listener auf
+
 const startYear = 2026;                          // Erstes Copyright-Jahr
 const currentYear = new Date().getFullYear();    // Aktuelles Jahr
 document.getElementById('year').textContent =
     currentYear > startYear ? `${startYear}–${currentYear}` : startYear;
+
+// Startsprache: gespeicherte Wahl, sonst Browsersprache
+let savedLang = null;   // Zuvor gewählte Sprache
+try { savedLang = localStorage.getItem('lang'); } catch { /* kein Zugriff, egal */ }
+applyLang(savedLang in texts ? savedLang : (navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en');
+document.querySelectorAll('.langSwitch button').forEach(button => {   // button: Sprachknopf
+    button.addEventListener('click', () => applyLang(button.dataset.lang));
+});
 
 openButton.addEventListener('click', () => fileInput.click());
 folderButton.addEventListener('click', () => folderInput.click());
@@ -315,7 +485,7 @@ document.addEventListener('drop', async event => {   // event: Datei oder Ordner
         for (const entry of dropped) await readEntry(entry, result);   // entry: Datei/Ordner
         if (result.length) loadFiles(result);
     } catch (error) {   // error: aufgetretener Fehler
-        statusText.textContent = 'Fehler: ' + error.message;
+        setStatus('statusError', { message: error.message });
     }
 });
 </script>
