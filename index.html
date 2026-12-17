@@ -3,9 +3,10 @@
     Markdown to HTML (Darstellung im GitHub-Stil)
     Autor   : Daniel H.
     GitHub  : https://github.com/blkxenon
-    Version : 0.1.0
+    Version : 0.1.1
 
     Changelog
+    17.12.2026 | 0.1.1 | Suchmaschinen: Beschreibung, Canonical, Open Graph, aussagekräftiger Titel, sichtbare Überschrift als h1, deutscher Text fest im HTML
     17.12.2026 | 0.1.0 | Englisch: "GitHub Style" nur in Beschriftungen groß, in Sätzen klein
     17.12.2026 | 0.0.11 | Englisch: "GitHub Style" im Merkmal und im Schritt "Review" großgeschrieben
     17.12.2026 | 0.0.10 | Datenschutz-Text: Umwandlung im lokalen Browser, Dateien werden auf keinen Server hochgeladen
@@ -18,10 +19,19 @@
 <head>
 <meta charset="utf-8">
 <!-- Sicherheitsrichtlinie: Der sha256-Wert muss nach jeder Änderung am Skript neu berechnet werden -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dos.min.js 'sha256-85ANp4yvxdVusfi+HweYv6kS3njwHkjS4zUM2a5m6U0='; style-src 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src https://cdnjs.cloudflare.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dos.min.js 'sha256-xM+wx6f17w2tKmhteR1ugzmVDrVRJFIX8umGlwmdvos='; style-src 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src https://cdnjs.cloudflare.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Markdown to HTML</title>
+<title>Markdown in HTML umwandeln – lokal im Browser, ohne Upload</title>
+<meta name="description" content="Markdown-Dateien (.md) direkt im Browser im GitHub-Stil anzeigen, als HTML speichern oder als PDF drucken. 100 % lokal, ohne Upload.">
+<link rel="canonical" href="https://blkxenon.github.io/markdown-to-html/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://blkxenon.github.io/markdown-to-html/">
+<meta property="og:title" content="Markdown in HTML umwandeln – lokal im Browser, ohne Upload">
+<meta property="og:description" content="Markdown-Dateien (.md) direkt im Browser im GitHub-Stil anzeigen, als HTML speichern oder als PDF drucken. 100 % lokal, ohne Upload.">
+<meta property="og:image" content="https://blkxenon.github.io/markdown-to-html/Images/Banner.jpeg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.5.1/github-markdown-light.min.css" integrity="sha384-6m5l3OirEPBJwQnP92C6vJDl4iWEkZguzrbksDH3xivPSy/YH52aIdaxpQpFMllj" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM+G04821K1qZao/4QLJbet1pP4tcF+fdXq/9CdqAbWRl/L" crossorigin="anonymous">
 <style id="pageStyle">
@@ -129,16 +139,15 @@ body.dragging #dropZone, body.dragging .toolbar { border-color: #0969da; backgro
         <button type="button" data-lang="de" aria-pressed="true">DE</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
-    <h1 class="srOnly">Markdown to HTML</h1>
-    <img id="banner" src="Images/Banner.jpeg" width="2016" height="480" alt="" data-i18n-alt="bannerAlt">
+    <img id="banner" src="Images/Banner.jpeg" width="2016" height="480" alt="Markdown to HTML – 100 % lokal im Browser, kein Server-Upload" data-i18n-alt="bannerAlt">
 </header>
 <section class="hero">
-    <p class="heroTitle" data-i18n="heroTitle"></p>
-    <p class="lead" data-i18n="lead"></p>
+    <h1 class="heroTitle" data-i18n="heroTitle">Markdown-Dateien in HTML umwandeln</h1>
+    <p class="lead" data-i18n="lead">Markdown-Dateien (.md) öffnen und im GitHub-Stil anzeigen. Das Ergebnis lässt sich als HTML speichern oder als PDF drucken.</p>
     <ul class="chips">
-        <li data-i18n="chip1"></li>
-        <li data-i18n="chip2"></li>
-        <li data-i18n="chip3"></li>
+        <li data-i18n="chip1">GitHub-Stil</li>
+        <li data-i18n="chip2">100 % lokal</li>
+        <li data-i18n="chip3">HTML und PDF</li>
     </ul>
 </section>
 
@@ -237,7 +246,7 @@ let statusState = { key: 'statusIdle', params: {} };   // Aktuelle Statusmeldung
 // Texte der Oberfläche je Sprache
 const texts = {
     de: {
-        title: 'Markdown to HTML',
+        title: 'Markdown in HTML umwandeln – lokal im Browser, ohne Upload',
         bannerAlt: 'Markdown to HTML – 100 % lokal im Browser, kein Server-Upload',
         heroTitle: 'Markdown-Dateien in HTML umwandeln',
         lead: 'Markdown-Dateien (.md) öffnen und im GitHub-Stil anzeigen. Das Ergebnis lässt sich als HTML speichern oder als PDF drucken.',
@@ -263,7 +272,7 @@ const texts = {
         statusError: 'Fehler: {message}'
     },
     en: {
-        title: 'Markdown to HTML',
+        title: 'Convert Markdown to HTML – local in the browser, no upload',
         bannerAlt: 'Markdown to HTML – 100% local in the browser, no server upload',
         heroTitle: 'Convert Markdown files to HTML',
         lead: 'Open Markdown files (.md) and view them in GitHub style. Save the result as HTML or print it as PDF.',
