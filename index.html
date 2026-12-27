@@ -3,9 +3,10 @@
     Markdown to HTML (Darstellung im GitHub-Stil)
     Autor   : Daniel H.
     GitHub  : https://github.com/blkxenon
-    Version : 0.1.2
+    Version : 0.1.3
 
     Changelog
+    27.12.2026 | 0.1.3 | Feinschliff: Verläufe und Pillen entfernt, ein Akzentblau, Abstände im 4er-Raster, Schriftgewicht 600, deaktivierte Buttons lesbar, Werkzeugleiste mobil zweispaltig, deutsches Banner für die DE-Ansicht, Merkmale mit Icons hervorgehoben, Banner heißen jetzt Banner_DE.jpeg und Banner_EN.jpeg
     17.12.2026 | 0.1.2 | Google Search Console: Meta-Tag zur Website-Bestätigung im head
     17.12.2026 | 0.1.1 | Suchmaschinen: Beschreibung, Canonical, Open Graph, aussagekräftiger Titel, sichtbare Überschrift als h1, deutscher Text fest im HTML
     17.12.2026 | 0.1.0 | Englisch: "GitHub Style" nur in Beschriftungen groß, in Sätzen klein
@@ -20,7 +21,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Sicherheitsrichtlinie: Der sha256-Wert muss nach jeder Änderung am Skript neu berechnet werden -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dos.min.js 'sha256-xM+wx6f17w2tKmhteR1ugzmVDrVRJFIX8umGlwmdvos='; style-src 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src https://cdnjs.cloudflare.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dos.min.js 'sha256-8xOolocdCF9PG7c9yN4013IZfI4m4b/NPO4OOR3Vd8Q='; style-src 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src https://cdnjs.cloudflare.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="google-site-verification" content="0CfdCwcrTMbaSt7uknRmQpUTPb3k8bJ8VnxOjHY_zUs" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,7 +33,7 @@
 <meta property="og:url" content="https://blkxenon.github.io/markdown-to-html/">
 <meta property="og:title" content="Markdown in HTML umwandeln – lokal im Browser, ohne Upload">
 <meta property="og:description" content="Markdown-Dateien (.md) direkt im Browser im GitHub-Stil anzeigen, als HTML speichern oder als PDF drucken. 100 % lokal, ohne Upload.">
-<meta property="og:image" content="https://blkxenon.github.io/markdown-to-html/Images/Banner.jpeg">
+<meta property="og:image" content="https://blkxenon.github.io/markdown-to-html/Images/Banner_DE.jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.5.1/github-markdown-light.min.css" integrity="sha384-6m5l3OirEPBJwQnP92C6vJDl4iWEkZguzrbksDH3xivPSy/YH52aIdaxpQpFMllj" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM+G04821K1qZao/4QLJbet1pP4tcF+fdXq/9CdqAbWRl/L" crossorigin="anonymous">
@@ -51,14 +52,12 @@ body { margin: 0; background: #fff; font-family: "Segoe UI", Helvetica, Arial, s
 }
 </style>
 <style>
-/* Seitenrahmen: leicht bläulicher Hintergrund passend zum Banner (nur hier, nicht im gespeicherten HTML) */
-body { min-height: 100vh; display: flex; flex-direction: column; color: #1f2328;
-       background: #f3f6fc linear-gradient(180deg, #e6ecf9 0, #f3f6fc 480px) no-repeat; }
+/* Seitenrahmen: neutraler Hintergrund im GitHub-Stil (nur hier, nicht im gespeicherten HTML) */
+body { min-height: 100vh; display: flex; flex-direction: column; color: #1f2328; background: #f6f8fa; }
 main { flex: 1; }
 
 /* Header mit Banner */
-.siteHeader { position: relative; background: #0d1224; border-bottom: 3px solid transparent;
-              border-image: linear-gradient(90deg, #22b8e0, #7a5af8, #f5873b) 1; }
+.siteHeader { position: relative; background: #0d1224; }
 .siteHeader img { display: block; width: 100%; max-width: 1100px; height: auto; max-height: 230px; object-fit: cover; margin: 0 auto;
                   -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
                   mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
@@ -76,57 +75,57 @@ main { flex: 1; }
 .langSwitch button[aria-pressed="true"] { background: #fff; color: #0d1224; }
 .langSwitch button:focus-visible { outline: 2px solid #22b8e0; outline-offset: -2px; }
 
-.hero { max-width: 760px; margin: 0 auto; padding: 28px 16px 8px; text-align: center; }
-.heroTitle { margin: 0 0 8px; font-size: 1.6rem; font-weight: 700; line-height: 1.25; color: #0d1224; }
-.lead { margin: 0 auto; max-width: 620px; color: #3d4a63; line-height: 1.55; }
-.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
-.chips li { padding: 4px 12px; border: 1px solid #c7d3ee; border-radius: 999px; background: rgba(255,255,255,.8);
-            color: #3d4a63; font-size: 13px; font-weight: 600; }
+.hero { max-width: 760px; margin: 0 auto; padding: 32px 16px 16px; text-align: center; }
+.heroTitle { margin: 0 0 8px; font-size: 1.75rem; font-weight: 600; line-height: 1.25; color: #1f2328; }
+.lead { margin: 0 auto; max-width: 620px; color: #59636e; line-height: 1.5; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; margin: 20px 0 0; padding: 0; list-style: none; }
+.chips li { display: flex; align-items: center; gap: 8px; color: #1f2328; font-size: 15px; font-weight: 600; }
+.chips svg { width: 20px; height: 20px; color: #0969da; }
 
 .toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; align-items: center; padding: 12px 16px;
-           background: rgba(255,255,255,.88); backdrop-filter: blur(6px); border-bottom: 1px solid #d3dbec;
+           background: #fff; border-top: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0;
            position: sticky; top: 0; z-index: 1; }
-.toolbar button, .toolbar select { padding: 7px 14px; border: 1px solid #ccd5e8; border-radius: 6px; background: #fff;
+.toolbar button, .toolbar select { padding: 8px 16px; border: 1px solid #d1d9e0; border-radius: 6px; background: #fff;
                                    font: inherit; font-size: 14px; cursor: pointer; max-width: 100%; }
-.toolbar button:hover:enabled { background: #eef2fb; }
-.toolbar #openButton { background: linear-gradient(135deg, #2563eb, #6d4aff); border-color: #4f46e5; color: #fff; }
-.toolbar #openButton:hover:enabled { filter: brightness(1.08); background: linear-gradient(135deg, #2563eb, #6d4aff); }
-.toolbar button:disabled { opacity: .5; cursor: default; }
+.toolbar button:hover:enabled { background: #f6f8fa; }
+.toolbar #openButton { background: #0969da; border-color: #0969da; color: #fff; }
+.toolbar #openButton:hover:enabled { background: #0860ca; }
+.toolbar button:disabled { background: #f6f8fa; color: #6e7781; cursor: default; }
+.toolbar button:focus-visible, .toolbar select:focus-visible { outline: 2px solid #0969da; outline-offset: 2px; }
 #status:empty { display: none; }
 #status { flex-basis: 100%; text-align: center; color: #59636e; font-size: 13px; }
 
 #intro { max-width: 916px; margin: 0 auto; padding: 32px 16px; }
-#intro h2 { font-size: 1.25rem; margin: 32px 0 0; }
-#dropZone { padding: 56px 16px; text-align: center; border: 2px dashed #b9c5e0; border-radius: 12px; color: #59636e; background: rgba(255,255,255,.7); }
-#dropZone strong { display: block; margin-bottom: 6px; font-size: 1.2rem; color: #1f2328; }
+#intro h2 { font-size: 1.25rem; font-weight: 600; margin: 40px 0 0; }
+#dropZone { padding: 56px 16px; text-align: center; border: 2px dashed #afb8c1; border-radius: 12px; color: #59636e; background: #fff; }
+#dropZone strong { display: block; margin-bottom: 8px; font-size: 1.25rem; font-weight: 600; color: #1f2328; }
 body.dragging #dropZone, body.dragging .toolbar { border-color: #0969da; background: #ddf4ff; }
 
 /* Hinweis im GitHub-Stil (Callout) */
-.callout { display: flex; gap: 12px; align-items: flex-start; margin: 16px 0 0; padding: 14px 16px;
+.callout { display: flex; gap: 12px; align-items: flex-start; margin: 16px 0 0; padding: 16px;
            background: #effaf1; border: 1px solid #b7e2c1; border-left: 4px solid #1a7f37; border-radius: 6px; line-height: 1.5; }
 .callout svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: #1a7f37; }
-.callout strong { display: block; color: #1a7f37; margin-bottom: 2px; }
+.callout strong { display: block; color: #1a7f37; margin-bottom: 4px; font-weight: 600; }
 .callout span { color: #1f2328; font-size: 14px; }
 
 /* Karten */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 16px 0 0; }
-.card { border: 1px solid #d3dbec; border-radius: 12px; padding: 20px; line-height: 1.5; background: #fff;
-        transition: border-color .15s, box-shadow .15s; }
-.card:hover { border-color: #9db4e6; box-shadow: 0 4px 14px rgba(60,80,140,.1); }
-.card h3 { margin: 0 0 8px; font-size: 1rem; }
+.card { border: 1px solid #d1d9e0; border-radius: 12px; padding: 20px; line-height: 1.5; background: #fff; }
+.card h3 { margin: 0 0 8px; font-size: 1rem; font-weight: 600; }
 .card p { margin: 0; color: #59636e; font-size: 14px; }
-.card .icon { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-bottom: 12px;
-              border-radius: 8px; background: #ddf4ff; color: #0969da; }
-.card .icon svg { width: 18px; height: 18px; }
+.card .icon { display: flex; margin-bottom: 12px; color: #59636e; }
+.card .icon svg { width: 20px; height: 20px; }
 
 /* Ergebnis als weiße Karte im GitHub-Stil */
-#content { background: #fff; border: 1px solid #d3dbec; border-radius: 12px; margin: 24px auto; width: calc(100% - 32px); }
+#content { background: #fff; border: 1px solid #d1d9e0; border-radius: 12px; margin: 24px auto; width: calc(100% - 32px); }
 
-.siteFooter { padding: 20px 16px; text-align: center; font-size: 13px; color: #59636e; border-top: 1px solid #d3dbec; background: rgba(255,255,255,.6); }
+.siteFooter { padding: 20px 16px; text-align: center; font-size: 13px; color: #59636e; border-top: 1px solid #d1d9e0; background: #fff; }
 .siteFooter a { color: #0969da; }
 
 @media (max-width: 520px) {
-    .langSwitch { top: 6px; right: 6px; }
+    .langSwitch { top: 8px; right: 8px; }
+    .toolbar { display: grid; grid-template-columns: 1fr 1fr; }
+    .toolbar select, #status { grid-column: 1 / -1; }
     #content { width: 100%; margin: 0; border-radius: 0; border-left: 0; border-right: 0; }
 }
 @media print {
@@ -141,15 +140,15 @@ body.dragging #dropZone, body.dragging .toolbar { border-color: #0969da; backgro
         <button type="button" data-lang="de" aria-pressed="true">DE</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
-    <img id="banner" src="Images/Banner.jpeg" width="2016" height="480" alt="Markdown to HTML – 100 % lokal im Browser, kein Server-Upload" data-i18n-alt="bannerAlt">
+    <img id="banner" src="Images/Banner_DE.jpeg" width="2016" height="480" alt="Markdown to HTML – 100 % lokal im Browser, kein Server-Upload" data-i18n-alt="bannerAlt">
 </header>
 <section class="hero">
     <h1 class="heroTitle" data-i18n="heroTitle">Markdown-Dateien in HTML umwandeln</h1>
     <p class="lead" data-i18n="lead">Markdown-Dateien (.md) öffnen und im GitHub-Stil anzeigen. Das Ergebnis lässt sich als HTML speichern oder als PDF drucken.</p>
     <ul class="chips">
-        <li data-i18n="chip1">GitHub-Stil</li>
-        <li data-i18n="chip2">100 % lokal</li>
-        <li data-i18n="chip3">HTML und PDF</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="14" height="10" rx="2"/><path d="M3.5 10V6l1.75 2L7 6v4M11 6v4m-1.5-1.5L11 10l1.5-1.5"/></svg><span data-i18n="chip1">GitHub-Stil</span></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg><span data-i18n="chip2">100 % lokal</span></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 1.5H4.5A1.5 1.5 0 0 0 3 3v10a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 13 13V5.5zM9 1.5v4h4M6 9h4M6 11.5h4"/></svg><span data-i18n="chip3">HTML und PDF</span></li>
     </ul>
 </section>
 
@@ -248,6 +247,7 @@ let statusState = { key: 'statusIdle', params: {} };   // Aktuelle Statusmeldung
 // Texte der Oberfläche je Sprache
 const texts = {
     de: {
+        bannerFile: 'Banner_DE.jpeg',
         title: 'Markdown in HTML umwandeln – lokal im Browser, ohne Upload',
         bannerAlt: 'Markdown to HTML – 100 % lokal im Browser, kein Server-Upload',
         heroTitle: 'Markdown-Dateien in HTML umwandeln',
@@ -274,6 +274,7 @@ const texts = {
         statusError: 'Fehler: {message}'
     },
     en: {
+        bannerFile: 'Banner_EN.jpeg',
         title: 'Convert Markdown to HTML – local in the browser, no upload',
         bannerAlt: 'Markdown to HTML – 100% local in the browser, no server upload',
         heroTitle: 'Convert Markdown files to HTML',
@@ -323,6 +324,7 @@ function applyLang(newLang) {   // newLang: 'de' oder 'en'
         button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
     });
     document.title = fileName || t('title');
+    banner.src = `Images/${t('bannerFile')}`;
     statusText.textContent = t(statusState.key, statusState.params);
     try { localStorage.setItem('lang', lang); } catch { /* Speichern nicht möglich, egal */ }
 }
@@ -468,12 +470,11 @@ async function saveHtml() {
 }
 
 // Banner: Lässt sich das lokale Bild nicht laden, wird der volle Link auf GitHub Pages verwendet
-const bannerFallback = 'https://blkxenon.github.io/markdown-to-html/Images/Banner.jpeg';   // Ersatzadresse des Banners
+const bannerBase = 'https://blkxenon.github.io/markdown-to-html/Images/';   // Ersatzordner des Banners
 function useBannerFallback() {
-    if (banner.src !== bannerFallback) banner.src = bannerFallback;
+    if (!banner.src.startsWith(bannerBase)) banner.src = bannerBase + t('bannerFile');
 }
-banner.addEventListener('error', useBannerFallback, { once: true });
-if (banner.complete && banner.naturalWidth === 0) useBannerFallback();   // Fehler trat schon vor dem Listener auf
+banner.addEventListener('error', useBannerFallback);
 
 const startYear = 2026;                          // Erstes Copyright-Jahr
 const currentYear = new Date().getFullYear();    // Aktuelles Jahr
